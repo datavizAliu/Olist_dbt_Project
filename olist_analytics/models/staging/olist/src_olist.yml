@@ -1,0 +1,50 @@
+version: 2
+
+sources:
+  - name: olist
+    catalog: olist_dev
+    schema: source
+    description: "Raw Olist e-commerce datasets loaded from CSVs"
+    tables:
+        - name: olist_customers_dataset
+          description: "Customer records; customer_id is system-generated, customer_unique_id is real identity"
+          columnns:
+            - name: customer_id
+              tests: [not_null]
+            - name: customer_unique_id
+              tests: [not_null]
+        - name: olist_orders_dataset
+          description: "Order-level events with lifecycle timestamps"
+          columns:
+            - name: order_id
+              tests: [not_null]
+            - name: customer_id
+              tests: [not_null]
+        - name: olist_order_items_dataset
+          description: "Line-item level sales data (true sales grain)"
+          columns:
+            - name: order_id
+              tests: [not_null]
+            - name: order_item_id
+              tests: [not_null]
+        - name: olist_order_payments_dataset
+          description: "Payment attempts per order"
+          columns:
+            - name: order_id
+              tests: [not_null]
+        - name: olist_products_dataset
+          description: "Product master data"
+          columns:
+            - name: product_id
+              tests: [not_null]
+
+        - name: olist_sellers_dataset
+          description: "Seller master data"
+          columns:
+             - name: seller_id
+               tests: [not_null]
+        - name: olist_order_reviews_dataset
+          description: "Post-delivery review events"
+          columns:
+             - name: review_id
+               tests: [not_null]
