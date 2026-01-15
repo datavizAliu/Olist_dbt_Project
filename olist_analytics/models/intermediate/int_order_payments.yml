@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_order_payments
+    description: Aggregated payments at order level.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+
+      - name: total_payment_amount
+        tests:
+          - not_null

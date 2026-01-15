@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_order_reviews
+    description: Order-level review data.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: review_score
+        tests:
+          - accepted_values:
+              values: [1, 2, 3, 4, 5]

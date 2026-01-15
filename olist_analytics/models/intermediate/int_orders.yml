@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_orders
+    description: Canonical order-level table. One row per order_id.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: order_status
+        tests:
+          - not_null

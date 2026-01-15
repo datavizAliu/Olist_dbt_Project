@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_order_items
+    description: One row per order item within an order.
+    columns:
+      - name: order_item_key
+        tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        tests:
+          - not_null
+
+      - name: product_id
+        tests:
+          - not_null
+
+      - name: seller_id
+        tests:
+          - not_null
