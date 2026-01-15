@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: Order-level fact table. One row per order.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        tests:
+          - not_null
+
+      - name: total_payment_amount
+        tests:
+          - not_null

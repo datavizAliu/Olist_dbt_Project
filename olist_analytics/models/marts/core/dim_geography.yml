@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: dim_geography
+    columns:
+      - name: zip_code_prefix
+        tests:
+          - not_null
+          - unique
+      - name: city
+        tests:
+          - not_null
+      - name: state
+        tests:
+          - not_null
+

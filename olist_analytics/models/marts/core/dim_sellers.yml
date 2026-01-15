@@ -1,0 +1,7 @@
+version: 2
+models:
+    - name: dim_sellers
+      description: "Dimension table for sellers"
+      columns:
+        - name: seller_id
+          tests: [not_null, unique]

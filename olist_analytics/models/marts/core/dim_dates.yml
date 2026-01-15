@@ -1,0 +1,7 @@
+version: 2
+models:
+    - name: dim_dates
+      description: "Dimension table for dates"
+      columns:
+        - name: date_day
+          tests: [not_null, unique]

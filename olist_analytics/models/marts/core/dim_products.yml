@@ -1,0 +1,9 @@
+version: 2
+models:
+  - name: dim_products
+    description: "Dimension table for products"
+    columns:
+      - name: product_id
+        tests: [not_null, unique]
+
+
