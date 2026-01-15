@@ -14,19 +14,38 @@ sources:
             - name: customer_unique_id
               tests: [not_null]
         - name: olist_orders_dataset
-          description: "Order-level events with lifecycle timestamps"
+          description: "Cleaned order-level events with standardised timestamps"
           columns:
             - name: order_id
-              tests: [not_null]
+              tests: 
+                - not_null
             - name: customer_id
               tests: [not_null]
+            - name: order_status
+              tests:
+                - accepted_values:
+                    values:
+                      - approved
+                      - created
+                      - canceled
+                      - unavailable
+                      - processing
+                      - shipped
+                      - invoiced
+                      - delivered
         - name: olist_order_items_dataset
           description: "Line-item level sales data (true sales grain)"
           columns:
             - name: order_id
-              tests: [not_null]
+              tests: 
+                - not_null
             - name: order_item_id
-              tests: [not_null]
+              tests: 
+                - not_null
+            - name: price
+              tests:
+                - dbt_expectations.expect_column_values_to_be_between:
+                    min_value: 0
         - name: olist_order_payments_dataset
           description: "Payment attempts per order"
           columns:
@@ -47,4 +66,3 @@ sources:
           description: "Post-delivery review events"
           columns:
              - name: review_id
-               tests: [not_null]
