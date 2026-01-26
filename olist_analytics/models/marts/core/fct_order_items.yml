@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: fct_order_items
+    description: >
+      Order-item fact table (one row per order item). Used for seller and product performance analysis.
+      Includes order context (order_date, customer_id) for easier downstream analytics.
+    columns:
+      - name: order_item_key
+        tests: [not_null, unique]
+
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('fct_orders')
+              field: order_id
+
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+
+      - name: seller_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_sellers')
+              field: seller_id
+
+      - name: item_price
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+
+      - name: freight_value
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
