@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: customer_rfm_scores
+    description: Customer-level RFM metrics for segmentation and retention analysis.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+
+      - name: recency_days
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+
+      - name: frequency
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+
+      - name: monetary_value
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0

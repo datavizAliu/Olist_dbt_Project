@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: customer_ltv
+    description: >
+      Customer lifetime value and lifecycle metrics based on delivered orders.
+      Grain: one row per customer_id.
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+
+      - name: first_order_date
+        tests: [not_null]
+
+      - name: last_order_date
+        tests: [not_null]
+
+      - name: total_orders
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 1
+
+      - name: lifetime_value
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+
+      - name: avg_order_value
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0
+
+      - name: customer_lifetime_days
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              min_value: 0

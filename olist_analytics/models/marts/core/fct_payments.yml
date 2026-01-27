@@ -1,0 +1,23 @@
+version: 2
+    
+models:
+    - name: fct_payments
+      description: "Payment fact table. Grain: one row per payment record (order_id + payment_sequential)."
+      columns:
+        - name: payment_key
+          tests: [not_null, unique]
+        - name: order_id
+          tests:
+            - not_null
+            - relationships:
+                to: ref('fct_orders')
+                field: order_id
+
+        - name: payment_type
+          tests: [not_null]
+
+        - name: payment_value
+          tests:
+            - not_null
+            - dbt_utils.accepted_range:
+                min_value: 0
