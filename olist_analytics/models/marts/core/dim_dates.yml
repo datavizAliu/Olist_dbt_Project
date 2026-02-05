@@ -1,7 +1,8 @@
 version: 2
+
 models:
-    - name: dim_dates
-      description: "Dimension table for dates"
-      columns:
-        - name: date_day
-          tests: [not_null, unique]
+  - name: dim_dates
+    description: Date dimension (one row per day) for time series reporting.
+    columns:
+      - name: date_day
+        tests: [not_null, unique]

@@ -1,13 +1,23 @@
-with dates as (
-    select distinct purchased_at as date_day
+with bounds as (
+    select
+        min(order_date) as min_date,
+        max(order_date) as max_date
     from {{ ref('fct_orders') }}
+),
+
+dates as (
+    select
+        explode(sequence(min_date, max_date, interval 1 day)) as date_day
+    from bounds
 )
 
 select
     date_day,
-    extract(year from date_day) as year,
-    extract(month from date_day) as month,
-    extract(day from date_day) as day,
-    extract(week from date_day) as week,
-    extract(quarter from date_day) as quarter
+    year(date_day) as year,
+    month(date_day) as month,
+    day(date_day) as day,
+    weekofyear(date_day) as week,
+    quarter(date_day) as quarter,
+    date_trunc('month', date_day) as month_start
 from dates
+
