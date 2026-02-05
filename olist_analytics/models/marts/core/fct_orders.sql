@@ -47,10 +47,7 @@ select
     coalesce(p.payment_value, 0) as payment_value,
     r.review_score,
 
-    datediff(o.delivered_at, o.purchased_at) as delivery_days,
-    datediff(o.estimated_delivery_at, o.purchased_at) as estimated_delivery_days,
-
-    case
+    {# case
         when o.delivered_at is not null
          and o.estimated_delivery_at is not null
          and o.delivered_at <= o.estimated_delivery_at
@@ -62,7 +59,35 @@ select
          and o.estimated_delivery_at is not null
          and o.delivered_at > o.estimated_delivery_at
         then true else false
+    end as is_delayed #}
+
+    case
+        when o.order_status = 'delivered' and o.delivered_at is null then true
+        else false
+    end as is_delivery_date_missing,
+
+    case
+        when o.delivered_at is null then null
+        else datediff(o.delivered_at, o.purchased_at)
+    end as delivery_days,
+
+    case
+        when o.estimated_delivery_at is null then null
+        else datediff(o.estimated_delivery_at, o.purchased_at)
+    end as estimated_delivery_days,
+
+    case
+        when o.delivered_at is null or o.estimated_delivery_at is null then null
+        when o.delivered_at <= o.estimated_delivery_at then true
+        else false
+    end as is_delivered_on_time,
+
+    case
+        when o.delivered_at is null or o.estimated_delivery_at is null then null
+        when o.delivered_at > o.estimated_delivery_at then true
+        else false
     end as is_delayed
+
 
 from orders o
 left join items_agg i on o.order_id = i.order_id

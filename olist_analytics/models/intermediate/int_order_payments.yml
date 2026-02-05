@@ -9,6 +9,6 @@ models:
           - not_null
           - unique
 
-      - name: total_payment_amount
+      - name: payment_value
         tests:
           - not_null
