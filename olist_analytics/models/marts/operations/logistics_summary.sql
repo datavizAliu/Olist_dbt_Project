@@ -16,7 +16,7 @@ orders_month as (
     sum(total_order_value) as total_revenue,
     sum(total_freight_value) as total_freight,
     avg(delivery_days) as avg_delivery_days,
-    avg(case when is_delivered_on_time then 1 else 0 end) as on_time_rate
+    {{ bool_rate('is_delivered_on_time') }} as on_time_rate
   from orders
   group by 1
 ),
@@ -40,8 +40,8 @@ select
   o.total_freight,
 
   -- ratios
-  (o.total_freight / nullif(o.total_revenue, 0)) as freight_pct_of_revenue,
-  (o.total_freight / nullif(o.total_orders, 0)) as avg_freight_per_order,
+  {{ safe_divide('o.total_freight', 'o.total_revenue') }} as freight_pct_of_revenue,
+  {{ safe_divide('o.total_freight', 'o.total_orders') }} as avg_freight_per_order,
 
   o.avg_delivery_days,
   o.on_time_rate

@@ -35,7 +35,7 @@ select
   sum(case when is_delivered_on_time then 1 else 0 end) as on_time_orders,
   sum(case when is_delayed then 1 else 0 end) as delayed_orders,
 
-  avg(case when is_delivered_on_time then 1 else 0 end) as on_time_percentage,
+  {{ bool_rate('is_delivered_on_time') }} as on_time_percentage,
 
   -- average delay only for delayed orders
   avg(case when is_delayed then (delivery_days - estimated_delivery_days) else null end) as avg_delay_days,
