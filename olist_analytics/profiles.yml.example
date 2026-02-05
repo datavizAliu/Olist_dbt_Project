@@ -1,0 +1,11 @@
+olist_analytics:
+  outputs:
+    dev:
+      type: databricks
+      catalog: olist_dev
+      schema: default
+      host: YOUR_DATABRICKS_HOST
+      http_path: YOUR_HTTP_PATH
+      token: "{{ env_var('DATABRICKS_TOKEN') }}"
+      threads: 1
+  target: dev
