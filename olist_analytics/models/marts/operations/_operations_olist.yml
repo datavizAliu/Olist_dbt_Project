@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: delivery_performance
+    description: >
+      Delivery performance by month and customer geography (state/city).
+      Grain: one row per (month, state, city).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [month, state, city]
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: state
+        tests: [not_null]
+      - name: total_orders
+        tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 0}
+
+  - name: seller_performance
+    description: >
+      Seller performance by month. Grain: one row per (month, seller_id).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [month, seller_id]
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: seller_id
+        tests: [not_null]
+      - name: revenue
+        tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 0}
+
+  - name: logistics_summary
+    description: >
+      Monthly logistics KPI summary. Grain: one row per month.
+    columns:
+      - name: month
+        tests: [not_null, unique]
+      - name: total_orders
+        tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 0}
+      - name: total_revenue
+        tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 0}
+      - name: total_freight
+        tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 0}
+
+  - name: payment_analysis
+    description: >
+      Payment mix and totals for delivered orders by month and payment type.
+      Grain: one row per (month, payment_type).
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [month, payment_type]
+    columns:
+      - name: month
+        tests: [not_null]
+      - name: payment_type
+        tests: [not_null]
+      - name: total_paid
+        tests:
+          - not_null
+          - dbt_utils.accepted_range: {min_value: 0}
