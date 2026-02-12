@@ -16,6 +16,7 @@ The project also allowed me to practise working with imperfect real-world datase
 
 ---
 
+
 ## Tech Stack
 
 - **dbt Core**  
@@ -248,7 +249,10 @@ Examples include:
 
 The project uses dbt to enforce clear transformation dependencies and data quality checks.
 
-![dbt Lineage](docs/images/dbt_dag.png)
+![dbt Lineage](docs/images/dbt-dag.png)
+
+Interactive project documentation and lineage graph:
+🔗 https://datavizAliu.github.io/Olist_dbt_Project/
 
 ---
 
